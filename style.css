@@ -1,0 +1,43 @@
+@font-face{font-family:Rubik;src:url(rubik-cyrillic-wght-normal.woff2);unicode-range:U+0400-052F;font-weight:300 900}
+@font-face{font-family:Rubik;src:url(rubik-latin-wght-normal.woff2);font-weight:300 900;unicode-range:U+0000-03FF,U+2000-206F}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#635399 url(sky.webp) center/100% 100% no-repeat;height:100dvh;color:#fff4d9;font:500 16px Rubik,Arial,sans-serif;overflow:hidden}
+canvas{width:100%;height:100%;touch-action:none;cursor:grab;mask-image:linear-gradient(transparent 8%,black 29%,black 78%,transparent 99%)}
+button{color:inherit;font:inherit;border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+button:hover{filter:brightness(1.13)}button:active{scale:.95}
+.plate{color:#fff4d9;background:linear-gradient(#33365e,#191b39);border:2px solid #17152f;border-radius:16px;box-shadow:inset 0 0 0 1.5px #9581a7,inset 0 4px #ffffff27,0 4px #15132db3,0 7px 15px #26205244}
+header,aside,footer{position:absolute;display:flex;gap:12px;align-items:center}
+header{top:max(env(safe-area-inset-top),18px);left:3%;right:3%}
+.profile,.coins{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650}
+.profile{text-align:left;padding:5px 14px 5px 5px;margin-right:auto}
+.profile img{width:52px;border:2px solid #ffdc8a;border-radius:12px;background:#886790}
+small{font-size:13px;color:#ffda85;margin-left:6px}
+.bar{margin-top:7px;height:9px;border-radius:10px;background:#100f26;border:1px solid #121021;overflow:hidden}
+i{display:block;height:100%;background:linear-gradient(#96f6ff,#449ee9)}
+.coins{padding:10px 16px;min-width:80px;justify-content:center}
+.coin{display:inline-block;width:21px;height:21px;background:#ffbc26;border-radius:100%;border:3px solid #ffe679;box-shadow:0 2px #bd6415,inset 2px 2px #df7806;vertical-align:middle}
+.coin:after{content:'';display:block;margin:3px auto;width:4px;height:10px;background:#fff496}
+.square{width:46px;height:46px;font-size:28px;display:grid;place-items:center;border-radius:14px}
+svg{width:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+aside{right:3%;bottom:calc(118px + env(safe-area-inset-bottom));flex-direction:column;gap:8px}
+aside button:last-child{margin-top:6px}
+footer{bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);flex-direction:column;gap:18px}
+nav{display:flex;width:min(94vw,440px);padding:5px}
+nav button{flex:1;display:grid;place-items:center;padding:3px;font-size:15px;gap:1px;color:#e0dbf6}
+nav img{width:42px}
+nav button:first-child{color:#ffdc88;background:linear-gradient(#86563988,#80502a55);box-shadow:inset 0 0 0 1.5px #dca35b;border-radius:11px}
+#hint{white-space:nowrap;font-size:15px;text-shadow:0 1px 3px #201838;background:#241d49d9;padding:11px 18px;border-radius:24px;box-shadow:0 0 0 1px #ffecff57}
+#hint:before{content:'✦';color:#ffda82;margin-right:8px}
+dialog.plate{width:min(92vw,380px);padding:24px 20px;text-align:center;border-radius:22px;max-height:88dvh}
+dialog::backdrop{background:#12102d88;backdrop-filter:blur(4px)}
+#close{position:absolute;right:5px;top:3px;font-size:28px;width:44px;height:44px}
+h2{font-size:22px;margin:12px 0}
+p{color:#d7d2ef;line-height:1.55;font-size:15px}
+strong{color:#ffdb82}
+section img{width:106px;display:block;margin:auto}
+.row,.primary{display:flex;align-items:center;justify-content:space-between;width:100%;background:#15173499;border-radius:12px;padding:14px;margin-top:12px;font-size:15px}
+.row img{width:46px;margin:0}
+.primary{justify-content:center;font-size:17px;font-weight:700;background:linear-gradient(#ffe69d,#efa94f);color:#392339;box-shadow:0 4px #985736}
+input{accent-color:orange;width:19px;height:19px}
+@media(max-aspect-ratio:1/1){body{background-size:145% 100%}aside{bottom:calc(156px + env(safe-area-inset-bottom))}aside .square{width:40px;height:40px}header{gap:7px}.profile{font-size:16px;gap:6px;padding-right:10px}.profile img{width:43px}.coins{min-width:60px;padding:10px}.square{width:42px;height:42px}#hint{font-size:14px}}
+@media(max-height:550px){nav.plate{width:245px}nav img{width:28px}nav button{font-size:12px}#hint{display:none}aside{bottom:18px}header{top:8px}footer{bottom:8px}}
