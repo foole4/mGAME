@@ -1,3 +1,5 @@
+import {stats} from './gear.js'
+export * from './gear.js'
 export const buildings=[
  ['Ратуша',1,'Получайте 25 монет за каждый новый уровень героя.','Забрать казну',0],
  ['Таверна',1,'Заказ гильдии — завершите три экспедиции и получите 40 монет. Заказы повторяются.','Получить 40 монет',0],
@@ -10,8 +12,8 @@ export const buildings=[
  ['Портал',6,'Перенеситесь к цели текущей экспедиции. Весь отряд закончит разведку через секунду.','Открыть портал',30]
 ]
 export const level=p=>1+Math.floor(p.xp/100)
-export const duration=(p,d)=>Math.ceil((6+6*d)*(p.boots?.8:1))
-export const bonus=p=>(p.food?35:0)+(p.study?15:0)
+export const duration=(p,d)=>Math.ceil((6+6*d)*(p.boots?.8:1)/(1+stats(p)[2]/100))
+export const bonus=p=>(p.food?35:0)+(p.study?15:0)+stats(p)[1]
 export function biome(key){
  let h=2166136261
  for(const ch of key)h=Math.imul(h^ch.charCodeAt(0),16777619)

@@ -1,4 +1,4 @@
-import {duration,bonus,biome,visit} from './town.js'
+import {duration,bonus,biome,visit,stats,equip} from './town.js'
 export function newWorld(){
   return {players:{},zones:{'0,0':{type:'city'}},jobs:{}}
 }
@@ -12,10 +12,10 @@ function settle(now){
     zones[key]={type,count:j.team.length,date:j.end}
     for(const id of j.team){
       const p=players[id]
-      p.gold+=j.gold
+      const gold=j.gold+stats(p)[0];p.gold+=gold
       const xp=j.xp+bonus(p);p.food=false;p.xp+=xp
       p.active=null
-      p.log.unshift({key,type,gold:j.gold,xp,date:j.end,count:j.team.length,guide:j.guide})
+      p.log.unshift({key,type,gold,xp,date:j.end,count:j.team.length,guide:j.guide})
     }
     delete jobs[key]; dirty=true
 
@@ -49,8 +49,8 @@ function action(id,{key,guide},now){
     players[id]={gold:0,xp:0,log:[],active:null}
     dirty=true
   }
-  if(data.visit!==undefined) dirty=true
-  const error=data.visit!==undefined?visit(players[id],data.visit,jobs,now):data.key!==undefined?action(id,data,now):''
+  if(data.equip!==undefined||data.visit!==undefined) dirty=true
+  const error=data.equip!==undefined?equip(players[id],data.equip):data.visit!==undefined?visit(players[id],data.visit,jobs,now):data.key!==undefined?action(id,data,now):''
   const active=Object.fromEntries(Object.entries(jobs).map(([k,{team,...j}])=>[k,{...j,count:team.length}]))
   return {dirty, result:{id,now,p:players[id],zones,jobs:active,error}}
 }
