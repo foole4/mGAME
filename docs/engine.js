@@ -1,3 +1,4 @@
+import {duration,bonus,biome,visit} from './town.js'
 export function newWorld(){
   return {players:{},zones:{'0,0':{type:'city'}},jobs:{}}
 }
@@ -7,14 +8,14 @@ export function play(world, token, data, now, makeId){
 function settle(now){
   for(const [key,j] of Object.entries(jobs)){
     if(j.end>now) continue
-    const type=(Math.random()*6)|0
+    const type=biome(key)
     zones[key]={type,count:j.team.length,date:j.end}
     for(const id of j.team){
       const p=players[id]
       p.gold+=j.gold
-      p.xp+=j.xp
+      const xp=j.xp+bonus(p);p.food=false;p.xp+=xp
       p.active=null
-      p.log.unshift({key,type,gold:j.gold,xp:j.xp,date:j.end,count:j.team.length,guide:j.guide})
+      p.log.unshift({key,type,gold:j.gold,xp,date:j.end,count:j.team.length,guide:j.guide})
     }
     delete jobs[key]; dirty=true
 
@@ -32,7 +33,7 @@ function action(id,{key,guide},now){
   if(!j){
     if(guide && p.gold<15) return 'Недостаточно монет'
     if(guide) p.gold-=15
-    j=jobs[key]={start:now,end:now+(6+6*d)*1000,team:[],guide:!!guide,gold:15+5*d,xp:20+5*d}
+    j=jobs[key]={start:now,end:now+duration(p,d)*1000,team:[],guide:!!guide,gold:15+5*d,xp:20+5*d}
   }
   const speed=j.team.length+Number(j.guide)
   j.end=now+(j.end-now)*(speed||1)/(speed+1)
@@ -48,7 +49,8 @@ function action(id,{key,guide},now){
     players[id]={gold:0,xp:0,log:[],active:null}
     dirty=true
   }
-  const error=data.key!==undefined?action(id,data,now):''
+  if(data.visit!==undefined) dirty=true
+  const error=data.visit!==undefined?visit(players[id],data.visit,jobs,now):data.key!==undefined?action(id,data,now):''
   const active=Object.fromEntries(Object.entries(jobs).map(([k,{team,...j}])=>[k,{...j,count:team.length}]))
   return {dirty, result:{id,now,p:players[id],zones,jobs:active,error}}
 }
