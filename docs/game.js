@@ -121,12 +121,13 @@ function updateMap(){
   for(const n of [[x+1,y],[x,y+1],[x-1,y],[x,y-1]])if(!state.zones[n])keys.add(n.join())
  }
  front=[...keys]
+ $('#assistant').hidden=state.p.xp<400
  $('#level').innerText='Ур. '+(1+Math.floor(state.p.xp/100))
  $('#xp').style.width=state.p.xp%100+'%'
  $('#gold').innerText=state.p.gold
 }
 async function sync(data={}){
- if(busy){if(data.key||data.visit!==undefined)queued=data;return}
+ if(busy){if(data.key||data.equip!==undefined||data.visit!==undefined)queued=data;return}
  busy=true
  try{
   let next
@@ -148,7 +149,7 @@ async function sync(data={}){
   else if(state.p.log.length>Number(localStorage.aerisSeen||0)){
    localStorage.aerisSeen=state.p.log.length
    panel('reward',state.p.log[0].key)
-  }else if(data.visit!==undefined){
+  }else if(data.equip!==undefined){profile()}else if(data.visit!==undefined){
    if(data.visit===8){follow=true;modal.close()}
    else building(data.visit,'Готово!')
   }else if(data.key){modal.close();follow=true}
@@ -165,7 +166,7 @@ function tick(){
  if($('#timer')&&state.jobs[selected])$('#timer').textContent=left(state.jobs[selected])+' с'
 }
 function show(title,html,img=''){
- content.innerHTML=(img?'<img src="'+img+'.webp">':'')+'<h2>'+title+'</h2>'+html
+ content.innerHTML=(img?'<img src="'+(img==='star'?'star.svg':img+'.webp')+'">':'')+'<h2>'+title+'</h2>'+html
  if(!modal.open)modal.showModal()
 }
 const btn=(label,fn)=>'<button class="primary" onclick="'+fn+'">'+label+'</button>'
@@ -174,13 +175,13 @@ function panel(page,key){
  if(!state)return
  view=page;selected=key;guide=false
  let {p,jobs,zones}=state,z=zones[key],j=jobs[key]
- if(page==='hero')return show('Финн · Ур. '+(1+Math.floor(p.xp/100)),`<p>Следопыт · ${p.active?'В экспедиции':'Готов к походу'}</p><div class="bar"><i style="width:${p.xp%100}%"></i></div><p>${p.xp%100} / 100 опыта до нового уровня</p><div class="row">Монеты<strong>${p.gold}</strong></div><div class="row">Экспедиции<strong>${p.log.length}</strong></div>`+btn(p.active?'К экспедиции':'В путь','suggest()'),'0')
+ if(page==='hero')return profile()
  if(page==='log')return show('Журнал',p.log.length?p.log.map(l=>`<button class="row" onclick="focusTile('${l.key}')"><img src="${l.type+3}.webp"><div>${names[l.type]}<br><small>${l.key} · +${l.xp} опыта</small></div><strong>+${l.gold} 🪙</strong></button>`).join(''):'<p>Здесь появятся ваши открытия и награды.</p>'+btn('В первую экспедицию','suggest()'),'2')
  if(page==='help')return show('Настройки',`<label class="row">Мерцание звёзд<input type="checkbox" ${localStorage.aerisStill?'':'checked'} onchange="localStorage.aerisStill=this.checked?'':'1'"></label><p>Двигайте карту пальцем. Сведите или разведите два пальца для изменения масштаба.</p><p>Нажмите на плюс, чтобы отправить Финна в путь. Чем дальше от Аэриса, тем дольше поход.</p><p>${solo?"На GitHub Pages вы играете в одиночку. Проводник вдвое сокращает время похода.":"На общем сервере можно присоединиться к чужой экспедиции по таймеру. Каждый герой ускоряет разведку и получает полную награду."}</p><p>Прогресс привязан к этому браузеру.</p>`)
  if(page==='fog')return show('Туман войны','<p>Исследуйте соседний с открытой землёй участок, чтобы продвинуться дальше.</p>'+btn('К доступной земле','suggest()'))
  if(page==='reward'){
  const unlocked=city.buildings.filter(([,l])=>l>1+Math.floor((p.xp-p.log[0].xp)/100)&&l<=city.level(p))
- return show('Земля открыта!',(unlocked.length?'<strong>Открыто в городе · '+unlocked.map(t=>t[0]).join(', ')+'</strong>':'')+`<p>${names[z.type]} · ${key}<br>Героев в походе — ${z.count}</p>`+loot(p.log[0])+btn('На карту','focusTile(selected)'),z.type+3)}
+ return show('Земля открыта!',(unlocked.length?'<strong>Открыто в городе · '+unlocked.map(t=>t[0]).join(', ')+'</strong>':'')+`<p>${names[z.type]} · ${key}<br>Героев в походе — ${z.count}</p>`+loot(p.log[0])+(city.items[p.log.length]?'<p>В рюкзаке · '+city.items[p.log.length].slice(0,2).join(' ')+'</p>':'')+(p.xp>=400&&p.xp-p.log[0].xp<400?btn('Познакомиться с Евой','eva()'):'')+btn('На карту','focusTile(selected)'),z.type+3)}
  if(z&&key==="0,0")return town()
  if(z)return show(key==='0,0'?'Аэрис':names[z.type],`<p>${key==='0,0'?'Ваш родной город. Отсюда начинаются все экспедиции.':'Координаты '+key+' · Героев в походе — '+z.count}</p><div class="row">Всего открыто земель<strong>${Object.keys(zones).length-1}</strong></div>`+btn('На карту','modal.close()'),key==='0,0'?'city':z.type+3)
  let d=key.split(',').reduce((s,n)=>s+Math.abs(n),0)
@@ -188,7 +189,7 @@ function panel(page,key){
  show(j?'Экспедиция':'Неизведанная земля',`<p>Координаты ${key} · Расстояние ${d}</p>
  <div class="row">${j?'В пути героев — '+j.count:'Время в пути'}<strong id="timer">${j?left(j):duration} с</strong></div>`+
  (!j&&!p.active?`<label class="row"><input type="checkbox" ${p.gold<15?'disabled':''} onchange="guide=this.checked;$('#timer').textContent=(guide?${duration/2}:${duration})+' с'">Проводник ×2 <strong>15 🪙</strong></label>`:'')+
- '<p>Награда каждому участнику</p>'+loot({gold:15+5*d,xp:20+5*d+city.bonus(p)})+
+ '<p>Награда каждому участнику</p>'+loot({gold:15+5*d+city.stats(p)[0],xp:20+5*d+city.bonus(p)})+
  (p.active?btn('К моей экспедиции','focusTile(state.p.active)'):btn(j?'Присоединиться':'Исследовать','sync({key:selected,guide})')),'1')
 }
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)modal.close()}

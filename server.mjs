@@ -27,7 +27,7 @@ http.createServer(async(req,res)=>{
     if(!/^[a-z0-9.-]+$/.test(name)) throw Error()
     let content=readFileSync('docs/'+name)
     if(name==='index.html')content=content.toString().replace('<html lang="ru">','<html lang="ru" data-server="yes">')
-    res.setHeader('Content-Type',({'.webp':'image/webp','.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8'})[extname(name)]||'application/octet-stream')
+    res.setHeader('Content-Type',({'.svg':'image/svg+xml','.webp':'image/webp','.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8'})[extname(name)]||'application/octet-stream')
     res.end(content)
   }catch{res.writeHead(404);res.end()}
 }).listen(Number(process.env.PORT||3000),'0.0.0.0')

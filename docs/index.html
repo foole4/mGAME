@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Аэрис — Небесные земли</title>
 <link rel="stylesheet" href="style.css">
 <body>
@@ -9,6 +10,7 @@
 <button class="plate coins" onclick="panel('hero')"><span class="coin"></span><b id="gold">0</b></button>
 <button class="plate square" aria-label="Настройки" onclick="panel('help')"><svg viewBox="0 0 24 24"><path d="M10 2h4l.7 2.5 2 .9 2.4-1.1 2.1 3.5-2 2v4.4l2 2-2.1 3.5-2.4-1.1-2 .9L14 22h-4l-.7-2.5-2-.9-2.4 1.1-2.1-3.5 2-2V9.8l-2-2 2.1-3.5 2.4 1.1 2-.9Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
 </header>
+<button id="full" class="plate square" aria-label="На весь экран"></button><button id="assistant" hidden class="plate" onclick="eva()"><img src="star.svg">Ева</button>
 <aside>
 <button class="plate square" aria-label="Приблизить" onclick="zoom(1.2)">+</button>
 <button class="plate square" aria-label="Отдалить" onclick="zoom(1/1.2)">−</button>
@@ -20,4 +22,4 @@
 </footer>
 <dialog class="plate"><button id="close" aria-label="Закрыть" onclick="modal.close()">×</button><section></section></dialog>
 <script src="travel.js"></script><script src="game.js"></script>
-</body></html>
+<script src="profile.js"></script></body></html>
