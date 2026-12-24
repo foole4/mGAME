@@ -41,3 +41,11 @@ section img{width:106px;display:block;margin:auto}
 input{accent-color:orange;width:19px;height:19px}
 @media(max-aspect-ratio:1/1){body{background-size:145% 100%}aside{bottom:calc(156px + env(safe-area-inset-bottom))}aside .square{width:40px;height:40px}header{gap:7px}.profile{font-size:16px;gap:6px;padding-right:10px}.profile img{width:43px}.coins{min-width:60px;padding:10px}.square{width:42px;height:42px}#hint{font-size:14px}}
 @media(max-height:550px){nav.plate{width:245px}nav img{width:28px}nav button{font-size:12px}#hint{display:none}aside{bottom:18px}header{top:8px}footer{bottom:8px}}
+dialog.plate:has(.town){width:min(96vw,490px);padding:16px 9px;background:linear-gradient(#28294cfa,#191936fa),url(sky.webp) center/cover}
+.town{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.town button{position:relative;background:radial-gradient(#655a88,#36365c);border:1px solid #736596;border-radius:12px;padding:6px 0;font-size:clamp(10px,2.85vw,14px)}
+.town img{width:88%;max-width:119px}
+.town .locked img{filter:grayscale(.95);opacity:.56}
+.town span{position:absolute;top:4px;left:4px;background:#1a1938dd;border-radius:7px;padding:3px 6px;color:#ffdc91}
+.back{margin:16px auto 0;color:#ffdc91;padding:6px}
+.primary:disabled{background:#49476a;color:#ddd;box-shadow:none}
