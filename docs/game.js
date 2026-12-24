@@ -166,7 +166,7 @@ function tick(){
  if($('#timer')&&state.jobs[selected])$('#timer').textContent=left(state.jobs[selected])+' с'
 }
 function show(title,html,img=''){
- content.innerHTML=(img?'<img src="'+(img==='star'?'star.svg':img+'.webp')+'">':'')+'<h2>'+title+'</h2>'+html
+ content.innerHTML=(img?'<img src="'+(img+'.webp')+'">':'')+'<h2>'+title+'</h2>'+html
  if(!modal.open)modal.showModal()
 }
 const btn=(label,fn)=>'<button class="primary" onclick="'+fn+'">'+label+'</button>'
@@ -192,7 +192,7 @@ function panel(page,key){
  '<p>Награда каждому участнику</p>'+loot({gold:15+5*d+city.stats(p)[0],xp:20+5*d+city.bonus(p)})+
  (p.active?btn('К моей экспедиции','focusTile(state.p.active)'):btn(j?'Присоединиться':'Исследовать','sync({key:selected,guide})')),'1')
 }
-modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)modal.close()}
+modal.onclick=e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)modal.close()}
 const solo=document.documentElement.dataset.server!=='yes'
 let play,newWorld,city
 async function startGame(){
