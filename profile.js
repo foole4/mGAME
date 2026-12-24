@@ -31,7 +31,7 @@ function profile(){
  <h3>Инвентарь · ${bag.length}</h3>
  <div class="gear">${bag.map(i=>tile(i,city.items[i][1])).join('')}</div>
  <small>Осколки × ${p.log.length-(p.sold||0)} · Паёк × ${+!!p.food}</small>
- <button class="row" onclick="eva()"><img src="star.svg">Ева · ${p.xp>=400?'Совет помощницы':'🔒 с 5 уровня'} ›</button>`+btn(p.active?'К экспедиции':'В путь','suggest()'))
+ <button class="row" onclick="eva()"><img src="eva.webp">Ева · ${p.xp>=400?'Совет помощницы':'🔒 с 5 уровня'} ›</button>`+btn(p.active?'К экспедиции':'В путь','suggest()'))
  modal.scrollTop=0
 }
 function emptySlot(slot){
@@ -46,12 +46,12 @@ function itemInfo(id){
 }
 function eva(){
  const p=state.p
- if(p.xp<400)return show('Ева','<p>Я присоединюсь на 5 уровне. Осталось набрать '+(400-p.xp)+' опыта.</p>'+btn('К герою','profile()'),'star')
+ if(p.xp<400)return show('Ева','<p>Привет! Я Ева. Я присоединюсь на 5 уровне. Осталось набрать '+(400-p.xp)+' опыта.</p>'+btn('К герою','profile()'),'eva')
  const free=city.items.findIndex((t,i)=>i<=p.log.length&&p.gear?.[t[2]]==null)
  const tips=[]
  if(p.active)tips.push(['Мы идём к острову '+p.active+'. Покажу маршрут!','К походу','follow=true;modal.close()'])
  if(!p.active&&free>=0)tips.push(['Свободен слот «'+city.slots[city.items[free][2]]+'». Надень предмет «'+city.items[free][1]+'», чтобы получить '+effect(free)+'.','Посмотреть предмет','itemInfo('+free+')'])
  for(const i of [1,0,3,6,5])if(!city.lock(p,i))tips.push([city.buildings[i][2],city.buildings[i][0],'building('+i+')'])
  if(!p.active)tips.push(['До нового уровня ещё '+(100-p.xp%100)+' опыта. Я нашла доступный участок.','Показать','suggest()'])
- show('Ева · Помощница','<strong>Я ускоряю походы на 10%!</strong>'+tips.slice(0,2).map(([tip,label,fn])=>'<p>'+tip+'</p>'+btn(label,fn)).join(''),'star')
+ show('Ева · Помощница','<strong>Я ускоряю походы на 10%!</strong>'+tips.slice(0,2).map(([tip,label,fn])=>'<p>'+tip+'</p>'+btn(label,fn)).join(''),'eva')
 }
